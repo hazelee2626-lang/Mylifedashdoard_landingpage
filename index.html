@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="ko" style="background:#faf9f4">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light only">
+<title>My Life Dashboard — 상세페이지 v3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    color-scheme: light only;
+    --pine:#17422a;
+    --leaf:#4a9d5f;
+    --sage:#8fae99;
+    --sky:#41729f;
+    --sun:#e8c25a;
+    --ivory:#faf9f4;
+    --ink:#243329;
+    --hairline:#dfe6dd;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{background:var(--ivory)}
+  body{
+    font-family:'IBM Plex Sans KR',sans-serif;
+    background:var(--ivory);
+    color:var(--ink);
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:680px;margin:0 auto;padding:0 24px}
+  section{padding:76px 0}
+  .eyebrow{
+    display:block;text-align:center;
+    font-size:11.5px;font-weight:600;
+    letter-spacing:.32em;text-transform:uppercase;
+    color:var(--sage);margin-bottom:18px;
+  }
+  .sec-title{
+    font-family:'Gowun Batang',serif;
+    font-size:clamp(22px,5vw,30px);
+    font-weight:700;color:var(--pine);
+    text-align:center;line-height:1.5;
+    margin-bottom:14px;
+  }
+  .sec-sub{text-align:center;color:#5d7264;font-size:15px;margin-bottom:44px;font-weight:400}
+  .rule{width:44px;height:1px;background:var(--sage);margin:0 auto 44px;border:0}
+
+  /* ── HERO ── */
+  .hero{
+    text-align:center;
+    padding:96px 0 72px;
+    background:
+      radial-gradient(ellipse 90% 55% at 50% -8%, #e4efff 0%, transparent 62%),
+      radial-gradient(ellipse 75% 45% at 50% 108%, #e6f1e6 0%, transparent 66%),
+      var(--ivory);
+  }
+  .hero .leaves{font-size:19px;letter-spacing:16px;margin-bottom:26px;opacity:.85}
+  .hero .kicker{
+    display:inline-block;
+    font-size:12px;font-weight:600;letter-spacing:.26em;
+    color:var(--pine);
+    border:1px solid var(--sage);
+    padding:9px 26px;border-radius:999px;
+    margin-bottom:32px;background:rgba(255,255,255,.6);
+  }
+  .hero h1{
+    font-family:'Gowun Batang',serif;
+    font-size:clamp(30px,6.6vw,46px);
+    font-weight:700;color:var(--pine);
+    line-height:1.42;letter-spacing:-.01em;
+  }
+  .hero h1 em{
+    font-style:normal;color:var(--sky);
+    border-bottom:2px solid rgba(65,114,159,.28);
+    padding-bottom:2px;
+  }
+  .hero .sub{
+    margin-top:26px;font-size:clamp(15px,3.6vw,17.5px);
+    color:#4c6053;font-weight:400;
+  }
+  .hero .sub b{color:var(--pine);font-weight:600}
+  .pills{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:44px}
+  .pill{
+    font-size:13.5px;font-weight:500;color:var(--pine);
+    background:#fff;border:1px solid var(--hairline);
+    padding:10px 20px;border-radius:999px;
+    box-shadow:0 1px 3px rgba(23,66,42,.05);
+  }
+
+  /* ── 공감 ── */
+  .pain-lines{max-width:520px;margin:0 auto;display:grid;gap:12px}
+  .pain-line{
+    background:#fff;border:1px solid var(--hairline);border-radius:14px;
+    padding:17px 22px;font-size:14.5px;color:#4c6053;
+    box-shadow:0 1px 4px rgba(23,66,42,.04);
+  }
+  .pain-line::before{content:"🍃";margin-right:12px;opacity:.85}
+  .pain-answer{
+    text-align:center;margin-top:44px;
+    font-family:'Gowun Batang',serif;
+    font-size:clamp(18px,4.4vw,23px);font-weight:700;
+    color:var(--pine);line-height:1.6;
+  }
+
+  /* ── 시그니처 카드 ── */
+  .feature-card{
+    max-width:540px;margin:0 auto 30px;
+    background:#fff;border:1px solid var(--hairline);border-radius:22px;
+    padding:32px 30px;
+    box-shadow:0 12px 32px rgba(23,66,42,.07);
+  }
+  .feature-card .no{
+    font-size:11px;font-weight:600;letter-spacing:.28em;
+    color:var(--sage);display:block;margin-bottom:10px;
+  }
+  .feature-card h3{
+    font-family:'Gowun Batang',serif;
+    font-size:19px;font-weight:700;color:var(--pine);margin-bottom:6px;
+  }
+  .feature-card .desc{font-size:14px;color:#5d7264;margin-bottom:22px}
+  .feature-note{margin-top:22px;font-size:14px;color:#4c6053;border-top:1px solid #eef2ec;padding-top:18px}
+  .feature-note b{color:var(--pine);font-weight:600}
+
+  /* INBOX 목업 */
+  .inbox-mock{display:flex;gap:16px;background:#f6f9f5;border-radius:14px;padding:20px}
+  .inbox-nav{background:#fff;border:1px solid var(--hairline);border-radius:12px;padding:14px 16px;min-width:128px}
+  .inbox-nav .nav-title{font-size:10.5px;font-weight:700;letter-spacing:.2em;color:var(--sky);margin-bottom:10px}
+  .inbox-nav ul{list-style:none}
+  .inbox-nav li{font-size:13px;padding:6px 8px;border-radius:7px;color:#4c6053}
+  .inbox-nav li.on{background:#eaf2ec;color:var(--pine);font-weight:600}
+  .inbox-desc{display:flex;flex-direction:column;justify-content:center;font-size:13.5px;color:#4c6053;line-height:1.7;flex:1;min-width:0}
+  .inbox-desc b{color:var(--pine)}
+  .dash-btn{
+    display:inline-block;margin-top:12px;align-self:flex-start;
+    font-size:12px;font-weight:600;color:#fff;background:var(--sky);
+    padding:6px 14px;border-radius:8px;
+  }
+
+  /* 습관 트래커 목업 */
+  .habit-mock{background:#f6f9f5;border-radius:14px;padding:20px 22px}
+  .habit-title{font-size:14px;font-weight:600;color:var(--ink);margin-bottom:14px}
+  .habit-title .date{color:#8ba193;font-weight:500;font-size:12.5px;margin-right:8px}
+  .habit-checks{display:flex;flex-wrap:wrap;gap:9px}
+  .hcheck{
+    font-size:13px;font-weight:500;color:#4c6053;
+    background:#fff;border:1px solid var(--hairline);
+    padding:7px 13px;border-radius:9px;
+  }
+  .hcheck.on{background:#e9f3ea;border-color:#bcd8c2;color:var(--pine);font-weight:600}
+  .habit-rate{
+    margin-top:16px;display:flex;align-items:center;gap:12px;
+  }
+  .habit-rate .bar{flex:1;height:8px;border-radius:999px;background:#e8efe8;overflow:hidden}
+  .habit-rate .bar i{display:block;height:100%;width:75%;background:var(--leaf);border-radius:999px}
+  .habit-rate .val{font-size:13.5px;font-weight:700;color:var(--pine);font-variant-numeric:tabular-nums}
+
+  /* 관계형 데모 */
+  .rel-row{display:flex;align-items:center;gap:11px;font-size:14.5px;padding:7px 0}
+  .rel-row .check{
+    width:19px;height:19px;border-radius:6px;flex-shrink:0;
+    display:inline-flex;align-items:center;justify-content:center;
+    border:1.5px solid #c3d4c6;font-size:11px;color:#fff;
+  }
+  .rel-row.done .check{background:var(--leaf);border-color:var(--leaf)}
+  .rel-row.done span{text-decoration:line-through;color:#94a89b}
+  .rel-bar-label{margin-top:20px;font-size:12.5px;font-weight:600;color:var(--pine);letter-spacing:.04em}
+  .rel-bar{margin-top:9px;height:10px;border-radius:999px;background:#e8efe8;overflow:hidden}
+  .rel-bar i{display:block;height:100%;width:66%;background:linear-gradient(90deg,var(--leaf),var(--sky));border-radius:999px}
+  .rel-pct{font-size:13px;color:#5d7264;margin-top:7px}
+
+  /* 하트 진행바 */
+  .heart-line{display:flex;align-items:center;background:#f6f9f5;border-radius:14px;padding:22px 22px}
+  .heart-line .filled{height:3px;border-radius:3px;background:var(--leaf);width:56%}
+  .heart-line .heart{
+    font-size:21px;line-height:1;margin:0 2px;
+    animation:pulse 1.8s ease-in-out infinite;
+  }
+  .heart-line .rest{height:3px;border-radius:3px;background:#cfd9cf;flex:1}
+  .heart-line .pct{font-weight:600;font-size:15px;color:var(--pine);margin-left:16px;font-variant-numeric:tabular-nums}
+  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+  @media (prefers-reduced-motion: reduce){.heart-line .heart{animation:none}}
+  .book-row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px}
+  .book-row .t{font-weight:600;font-size:15px}
+  .book-row .s{font-size:12.5px;color:#8ba193}
+
+  /* 디데이 칩 */
+  .dday-chips{display:flex;gap:10px;flex-wrap:wrap}
+  .chip{font-size:13px;font-weight:600;padding:7px 15px;border-radius:9px}
+  .chip.green{background:#e9f3ea;color:var(--pine)}
+  .chip.yellow{background:#faf1d8;color:#8a6d1a}
+  .chip.red{background:#f9e5e2;color:#b23a30}
+
+  /* ── 구성 (통합 섹션) : 번호 플로우 ── */
+  .flow{max-width:560px;margin:0 auto}
+  .flow-item{
+    display:flex;gap:20px;align-items:flex-start;
+    padding:26px 6px;border-bottom:1px solid var(--hairline);
+  }
+  .flow-item:last-child{border-bottom:none}
+  .flow-item .num{
+    font-family:'Gowun Batang',serif;
+    font-size:15px;font-weight:700;color:var(--sage);
+    padding-top:3px;min-width:28px;letter-spacing:.05em;
+  }
+  .flow-item .icon{font-size:22px;padding-top:1px}
+  .flow-item h3{font-size:16.5px;font-weight:700;color:var(--pine);margin-bottom:4px}
+  .flow-item p{font-size:14px;color:#5d7264}
+  .flow-item .tags{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px}
+  .tag{
+    font-size:11.5px;font-weight:500;color:#5d7264;
+    background:#f1f5f0;border-radius:6px;padding:3px 9px;
+  }
+  .flow-extra{
+    max-width:560px;margin:34px auto 0;
+    background:#f2f6f1;border-radius:16px;
+    padding:20px 24px;font-size:13.5px;color:#4c6053;text-align:center;
+  }
+  .flow-extra b{color:var(--pine)}
+
+  /* ── 시작 스텝 ── */
+  .steps{max-width:520px;margin:0 auto;display:grid;gap:12px}
+  .step{display:flex;gap:18px;align-items:flex-start;background:#fff;border:1px solid var(--hairline);border-radius:14px;padding:17px 20px;box-shadow:0 1px 4px rgba(23,66,42,.04)}
+  .step .num{
+    font-family:'Gowun Batang',serif;font-weight:700;
+    width:32px;height:32px;border-radius:50%;flex-shrink:0;
+    background:var(--pine);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-size:14px;
+  }
+  .step p{font-size:14.5px;padding-top:3px}
+
+  /* ── CTA ── */
+  .cta{
+    background:linear-gradient(155deg,var(--pine) 0%, #235c38 100%);
+    color:#fff;text-align:center;border-radius:26px;
+    padding:58px 30px;
+    box-shadow:0 20px 44px rgba(23,66,42,.22);
+  }
+  .cta .eyebrow{color:#a8c9b0}
+  .cta h2{font-family:'Gowun Batang',serif;font-size:clamp(22px,5vw,29px);line-height:1.5;margin-bottom:16px}
+  .cta p{font-size:15px;color:#d5e7d9;margin-bottom:32px}
+  .cta .btn{
+    display:inline-block;background:var(--sun);color:#3d3006;
+    font-weight:700;font-size:15.5px;letter-spacing:.02em;
+    padding:16px 46px;border-radius:999px;text-decoration:none;
+    box-shadow:0 6px 18px rgba(0,0,0,.18);
+  }
+  .motto{
+    text-align:center;padding:52px 24px 72px;
+    font-family:'Gowun Batang',serif;
+    color:#6b8a76;font-size:15px;line-height:2;
+  }
+</style>
+</head>
+<body>
+
+<!-- 1. HERO -->
+<header class="hero">
+  <div class="wrap">
+    <div class="leaves">🌿 🌳 📖 ☀️</div>
+    <span class="kicker">NOTION ALL-IN-ONE TEMPLATE</span>
+    <h1>나를 위한 하루가<br><em>매일 자라는 곳</em></h1>
+    <p class="sub">습관 · 할 일 · 프로젝트 · 독서 · 재정까지<br><b>My Life Dashboard</b>, 매일 열게 되는 단 하나의 페이지</p>
+    <div class="pills">
+      <span class="pill">📥 INBOX 원클릭 전체 접근</span>
+      <span class="pill">🌱 하루 다짐 + 습관 달성률 자동 계산</span>
+      <span class="pill">🔗 투두 체크 → 프로젝트 자동 진행률</span>
+      <span class="pill">💚 하트가 이동하는 독서 진행바</span>
+    </div>
+  </div>
+</header>
+
+<!-- 2. 공감 -->
+<section>
+  <div class="wrap">
+    <span class="eyebrow">Before</span>
+    <h2 class="sec-title">혹시, 이런 하루 보내고 있지 않나요?</h2>
+    <hr class="rule">
+    <div class="pain-lines">
+      <div class="pain-line">할 일은 메모 앱에, 일정은 캘린더에, 책 기록은 또 다른 곳에…</div>
+      <div class="pain-line">계획은 세웠는데 다시 열어보질 않아서 자꾸 밀려요</div>
+      <div class="pain-line">프로젝트가 지금 얼마나 진행됐는지 한눈에 안 보여요</div>
+      <div class="pain-line">이번 달 소비, 정리해야지 하다가 또 한 달이 지났어요</div>
+    </div>
+    <p class="pain-answer">복잡할수록, 관리는 단순하게.<br>하루의 모든 조각을 한곳에 모았어요.</p>
+  </div>
+</section>
+
+<!-- 3. 시그니처 -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <span class="eyebrow">Signature</span>
+    <h2 class="sec-title">이 대시보드에만 있는<br>다섯 가지 작은 마법</h2>
+    <p class="sec-sub">직접 설계한 노션 수식과 관계형 데이터베이스로 움직여요</p>
+
+    <!-- NO.01 INBOX -->
+    <div class="feature-card">
+      <span class="no">NO. 01</span>
+      <h3>📥 INBOX, 모든 곳으로 통하는 문</h3>
+      <p class="desc">화면 가장 왼쪽에 항상 자리해요</p>
+      <div class="inbox-mock">
+        <div class="inbox-nav">
+          <div class="nav-title">NAVIGATION</div>
+          <ul>
+            <li class="on">📥 INBOX</li>
+            <li>🌱 Habit</li>
+            <li>✅ ToDo</li>
+            <li>🌳 Projects</li>
+            <li>📖 Books</li>
+            <li>💰 Finance</li>
+          </ul>
+        </div>
+        <div class="inbox-desc">
+          스치는 생각은 INBOX에 <b>3초 만에 캡처</b>하고, 시작 전 → 진행 중 → 완료로 정리해요.
+          <span class="dash-btn">⌂ DASHBOARD</span>
+          <span style="margin-top:8px">모든 메모에 담긴 <b>DASHBOARD 버튼</b>으로 어디서든 첫 화면으로 돌아와요.</span>
+        </div>
+      </div>
+      <p class="feature-note">여러 페이지를 헤맬 필요 없이, <b>왼쪽 네비게이션과 대시보드 버튼으로 전체를 오가요.</b></p>
+    </div>
+
+    <!-- NO.02 습관 -->
+    <div class="feature-card">
+      <span class="no">NO. 02</span>
+      <h3>🌱 하루 한 줄 다짐, 네 번의 체크</h3>
+      <p class="desc">매일 쌓이는 습관 기록</p>
+      <div class="habit-mock">
+        <div class="habit-title"><span class="date">7/24</span>오늘의 다짐 : 조금씩 꾸준히, 뭐라도 하자</div>
+        <div class="habit-checks">
+          <span class="hcheck on">✓ 운동</span>
+          <span class="hcheck on">✓ 루틴</span>
+          <span class="hcheck">명상</span>
+          <span class="hcheck on">✓ 독서</span>
+        </div>
+        <div class="habit-rate">
+          <div class="bar"><i></i></div>
+          <span class="val">달성률 75%</span>
+        </div>
+      </div>
+      <p class="feature-note">하루 한 줄, <b>오늘의 다짐을 적고 습관 4가지에 체크</b>하면 그날의 달성률이 자동 계산돼요. 매일의 기록이 한 줄씩 쌓이며 나의 꾸준함이 데이터로 남아요.</p>
+    </div>
+
+    <!-- NO.03 관계형 -->
+    <div class="feature-card">
+      <span class="no">NO. 03</span>
+      <h3>🌳 체크 한 번에, 진행률이 자라나요</h3>
+      <p class="desc">Projects × ToDo 관계형 연결</p>
+      <div class="rel-row done"><span class="check">✓</span><span>기획 초안 작성</span></div>
+      <div class="rel-row done"><span class="check">✓</span><span>디자인 시안 만들기</span></div>
+      <div class="rel-row"><span class="check"></span><span>최종 업로드</span></div>
+      <div class="rel-bar-label">프로젝트 진행률 — 자동 계산</div>
+      <div class="rel-bar"><i></i></div>
+      <div class="rel-pct">투두 2/3 완료 · 66%</div>
+      <p class="feature-note">투두마다 소속 프로젝트를 연결해두면, <b>체크하는 순간 프로젝트의 진행률과 진행바가 스스로 채워져요.</b> 전체 투두 개수와 완료율까지 자동으로 집계돼요.</p>
+    </div>
+
+    <!-- NO.04 하트 독서 -->
+    <div class="feature-card">
+      <span class="no">NO. 04</span>
+      <h3>📖 하트가 완독을 향해 나아가요</h3>
+      <p class="desc">읽은 페이지만 입력하면 —</p>
+      <div class="book-row"><span class="t">지금 읽는 책</span><span class="s">읽는 중 · 174/290p</span></div>
+      <div class="heart-line">
+        <span class="filled"></span><span class="heart">💚</span><span class="rest"></span><span class="pct">60%</span>
+      </div>
+      <p class="feature-note">읽은 만큼 초록 선이 채워지고, <b>초록 하트 하나가 그 위를 이동해요.</b> 읽고 싶어요 → 읽는 중 → 완료 3단계 상태에 별점과 '기억나는 한 줄'까지, 한 권의 여정이 고스란히 남아요.</p>
+    </div>
+
+    <!-- NO.05 디데이 -->
+    <div class="feature-card">
+      <span class="no">NO. 05</span>
+      <h3>⏰ 남은 날짜가 자동으로 계산돼요</h3>
+      <p class="desc">마감일만 넣으면 디데이 수식이 움직여요</p>
+      <div class="dday-chips">
+        <span class="chip green">D+7 · 7일 남았어요</span>
+        <span class="chip yellow">D-DAY · 오늘 마감</span>
+        <span class="chip red">D-2 · 마감 2일 초과</span>
+      </div>
+      <p class="feature-note">마감까지 남은 날은 <b>D+숫자</b>로, 마감 당일은 <b>D-DAY</b>로, 마감이 지나면 <b>빨간 D-숫자</b>로 바뀌어요. 놓친 일이 조용히 묻히지 않고 눈에 바로 들어와요.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4. 구성 (STRUCTURE + INCLUDED 통합) -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <span class="eyebrow">Structure</span>
+    <h2 class="sec-title">하루의 흐름을 따라 놓인<br>템플릿 구성</h2>
+    <p class="sec-sub">토글로 접었다 펼치는 구조라 화면이 복잡해지지 않아요</p>
+    <div class="flow">
+      <div class="flow-item">
+        <span class="num">00</span><span class="icon">📥</span>
+        <div>
+          <h3>INBOX</h3>
+          <p>스치는 생각을 3초 만에 담고, 대시보드 버튼으로 어디서든 복귀해요.</p>
+          <div class="tags"><span class="tag">퀵캡처</span><span class="tag">상태 3단계</span><span class="tag">DASHBOARD 버튼</span></div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <span class="num">01</span><span class="icon">🌱</span>
+        <div>
+          <h3>Habit Tracker</h3>
+          <p>하루 한 줄 다짐과 4가지 습관 체크로 달성률이 자동 계산돼요.</p>
+          <div class="tags"><span class="tag">오늘의 다짐</span><span class="tag">운동·루틴·명상·독서</span><span class="tag">달성률 % 자동</span></div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <span class="num">02</span><span class="icon">✅</span>
+        <div>
+          <h3>ToDo</h3>
+          <p>중요도 별점과 디데이로 오늘 집중할 일이 바로 보여요.</p>
+          <div class="tags"><span class="tag">중요도 ⭐~⭐⭐⭐</span><span class="tag">디데이 자동</span><span class="tag">프로젝트 연결</span></div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <span class="num">03</span><span class="icon">🌳</span>
+        <div>
+          <h3>Projects</h3>
+          <p>연결된 투두의 완료율로 진행률·진행바가 자동 추적돼요.</p>
+          <div class="tags"><span class="tag">투두 자동 집계</span><span class="tag">진행바 수식</span><span class="tag">상태 3단계</span></div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <span class="num">04</span><span class="icon">📖</span>
+        <div>
+          <h3>Books</h3>
+          <p>읽은 페이지를 넣으면 하트 진행바가 완독까지 함께 가요.</p>
+          <div class="tags"><span class="tag">하트 진행바</span><span class="tag">별점</span><span class="tag">기억나는 한 줄</span></div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <span class="num">05</span><span class="icon">💰</span>
+        <div>
+          <h3>Finance</h3>
+          <p>지출·수입·저축목표를 7가지 분류로 기록하고 총 지출이 자동 합산돼요.</p>
+          <div class="tags"><span class="tag">지출·수입·저축목표</span><span class="tag">분류 7종</span><span class="tag">총 지출 위젯</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="flow-extra">
+      첫 화면에는 <b>오늘의 다짐 · 오늘의 리마인더 · 먼슬리 목표 · 재정 코너 위젯</b>까지 함께 담겨 있어, 대시보드만 열어도 하루가 정리돼요.
+    </div>
+  </div>
+</section>
+
+<!-- 5. 시작 방법 -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <span class="eyebrow">How to start</span>
+    <h2 class="sec-title">시작은 4단계면 끝나요</h2>
+    <p class="sec-sub">복잡한 설정 없이, 복제하고 바로 쓰는 완성형 템플릿</p>
+    <div class="steps">
+      <div class="step"><span class="num">1</span><p>템플릿을 내 노션 워크스페이스에 복제해요.</p></div>
+      <div class="step"><span class="num">2</span><p>나의 목표와 습관, 오늘 할 일을 입력해요.</p></div>
+      <div class="step"><span class="num">3</span><p>매일 대시보드를 열고 오늘에 집중해요.</p></div>
+      <div class="step"><span class="num">4</span><p>쌓인 기록으로 나의 변화와 흐름을 확인해요.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. CTA -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="cta">
+      <span class="eyebrow">Start today</span>
+      <h2>기록에서 끝나지 않고,<br>행동으로 이어지는 하루</h2>
+      <p>예쁘기만 한 템플릿이 아니라, 매일 열어보게 되는 나만의 라이프 시스템이에요.</p>
+      <a class="btn" href="#">지금 My Life Dashboard 시작하기</a>
+    </div>
+  </div>
+</section>
+
+<p class="motto">“아무것도 하지 않으면 아무것도 이뤄지지 않는다.<br>오늘은 ‘나’를 위해 무엇을 해볼까?”</p>
+
+</body>
+</html>
